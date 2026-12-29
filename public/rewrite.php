@@ -96,6 +96,9 @@ if (file_exists($file_path)) {
         die();
     } else {
         header('Content-Type: '.$mime_type);
+        // Uploaded HTML or SVG must not run scripts on this origin.
+        header('Content-Security-Policy: sandbox');
+        header('X-Content-Type-Options: nosniff');
         header('Content-Length: ' . filesize($file_path));
 
         if (isset($config['enable_image_cache']) && $config['enable_image_cache']) {

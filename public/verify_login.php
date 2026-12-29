@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $authentication_token = bin2hex(random_bytes($token_length));
                     $login_file['tokens'][password_hash($authentication_token, PASSWORD_DEFAULT)] = time();
                     file_put_contents($login_file_path, json_encode($login_file));
-                    setcookie('rememberme_authtoken', $authentication_token, time() + 86400*$config['remember_me_expiration_days']);
+                    set_rememberme_cookie($authentication_token, time() + 86400*$config['remember_me_expiration_days']);
                 }
             } else {
                 $_SESSION['message'] = 'The username or password you have entered is incorrect.';
@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $authentication_token = bin2hex(random_bytes($token_length));
                     $login_file['tokens'][password_hash($authentication_token, PASSWORD_DEFAULT)] = time();
                     file_put_contents($login_file_path, json_encode($login_file));
-                    setcookie('rememberme_authtoken', $authentication_token, time() + 86400*$config['remember_me_expiration_days']);
+                    set_rememberme_cookie($authentication_token, time() + 86400*$config['remember_me_expiration_days']);
                 }
             } else {
                 $_SESSION['message'] = 'The password you have entered is incorrect.';

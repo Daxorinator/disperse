@@ -24,12 +24,12 @@
     <meta name="msapplication-config" content="icons/browserconfig.xml">
     <meta name="theme-color" content="#5c5cbc">
 
-    <title><?php echo $file_name; ?></title>
+    <title><?php echo htmlspecialchars($file_name); ?></title>
 </head>
 <body style="display: none;" class="bootstrap">
     <script src="js/setTheme.js"></script>
 
-    <pre class="box"><code class="<?php echo $file_extension; ?> <?php if ($disable_highlight) { echo 'nohighlight'; } ?> code-box hljs"><?php echo htmlspecialchars($file_text); ?></code><div class="line-numbers"><?php for($i = 0; $i < $line_count; $i++) {
+    <pre class="box"><code class="<?php echo htmlspecialchars($file_extension); ?> <?php if ($disable_highlight) { echo 'nohighlight'; } ?> code-box hljs"><?php echo htmlspecialchars($file_text); ?></code><div class="line-numbers"><?php for($i = 0; $i < $line_count; $i++) {
             echo ($i+1).'<br>';
         } ?></div></pre>
     <div class="IconButtons">

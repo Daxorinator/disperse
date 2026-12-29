@@ -201,13 +201,23 @@ function log_out() {
         }
     }
 
-    setcookie('rememberme_authtoken', '', time() - 3600);
+    set_rememberme_cookie('', time() - 3600);
 }
 
 function show_error_page($message) {
     $error_msg = $message;
     include 'error.php';
     die();
+}
+
+function set_rememberme_cookie($value, $expires) {
+    setcookie('rememberme_authtoken', $value, [
+        'expires' => $expires,
+        'path' => '/',
+        'secure' => true,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
 }
 
 function auth_user($ip_only=false){

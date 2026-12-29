@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (file_put_contents($login_file_path, json_encode($login_file))) {
                 $_SESSION['logged_in'] = true;
                 if (isset($_POST['remember_me']) && $_POST['remember_me'] === 'on') {
-                    setcookie('rememberme_authtoken', $authentication_token, time() + 86400*$config['remember_me_expiration_days']);
+                    set_rememberme_cookie($authentication_token, time() + 86400*$config['remember_me_expiration_days']);
                 }
             } else {
                 $_SESSION['message'] = 'Error saving username and password.';
