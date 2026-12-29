@@ -44,10 +44,10 @@ return [
     'remember_me_expiration_days' => 30,
 
     /* Page title shown in the browser for the gallery page */
-    'page_title' => 'CrashOverride\'s ShareX Uploader',
+    'page_title' => 'ShareX Uploader',
 
     /* Heading text at the top of the gallery page */
-    'heading_text' => 'CrashOverride\'s ShareX Uploader',
+    'heading_text' => 'ShareX Uploader',
 
     /* Choose which date format to use to display dates on the gallery page */
     /* See available options at https://momentjs.com/docs/#/displaying/format/ */
