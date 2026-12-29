@@ -1,13 +1,15 @@
 <?php
 
-if (!file_exists("config.php")) {
-    $error_msg = "Your configuration file does not exist. Please make a copy of the default configuration (config.default.php) and rename it to config.php. <a href='https://github.com/JoeGandy/ShareX-Custom-Upload/tree/master#setup'>More info</a>";
+require_once __DIR__.'/paths.php';
+
+if (!file_exists(data_dir().'/config.php')) {
+    $error_msg = "Your configuration file does not exist. Please copy config.example.php to config.php in the data directory. <a href='https://github.com/JoeGandy/ShareX-Custom-Upload/tree/master#setup'>More info</a>";
     $error_no_cfg = true;
     include 'error.php';
     die();
 }
 
-$user_config = include 'config.php';
+$user_config = include data_dir().'/config.php';
 
 $default_config = [
     'base_url' => 'https://www.example.com',

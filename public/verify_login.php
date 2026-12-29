@@ -14,7 +14,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
 }
 
 $login_file_path = join_paths(
-    getcwd(),
+    data_dir(),
     'login.json'
 );
 

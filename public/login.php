@@ -8,7 +8,7 @@ if ($config['enable_password_login'] === false) {
 }
 
 $login_file_path = join_paths(
-    getcwd(),
+    data_dir(),
     'login.json'
 );
 

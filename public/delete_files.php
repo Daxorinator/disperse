@@ -10,7 +10,7 @@ if (isset($_GET['files']) && is_array($_GET['files'])) {
         $error = false;
         $files = preg_grep('/^([^.])/', $_GET['files']);
         foreach ($files as $filename) {
-            $file_path = join_paths(getcwd(), $config['file_storage_folder'], basename($filename));
+            $file_path = join_paths(data_dir(), $config['file_storage_folder'], basename($filename));
             if (file_exists($file_path) && basename($file_path) !== '.htaccess') {
                 if (!unlink($file_path)) {
                     $error = true;
@@ -33,7 +33,7 @@ if (isset($_GET['files']) && is_array($_GET['files'])) {
     }
 } else {
     if (isset($config['enable_delete_all']) && $config['enable_delete_all']) {
-        $dir_path = join_paths(getcwd(), $config['file_storage_folder']);
+        $dir_path = join_paths(data_dir(), $config['file_storage_folder']);
         if (!file_exists($dir_path)) {
             mkdir($dir_path, 0777, true);
         }
@@ -44,7 +44,7 @@ if (isset($_GET['files']) && is_array($_GET['files'])) {
     
         foreach ($files as $key => $file) {
             if ($file !== '.htaccess') {
-                $file_path = join_paths(getcwd(), $config['file_storage_folder'], $file);
+                $file_path = join_paths(data_dir(), $config['file_storage_folder'], $file);
                 if (file_exists($file_path)) {
                     if (!unlink($file_path)) {
                         $error = true;

@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__.'/paths.php';
+
 function display_alert($text, $type) {
     return '<div class="alert text-center alert-'.$type.'" id="session-msg" role="alert">
                 <p>'.$text.'</p>
@@ -117,20 +119,20 @@ function get_file_target($original_file_name, $new_name) {
 
         if (!isset($new_name) || $new_name === '' || $new_name === null) {
             $target = join_paths(
-                getcwd(),
+                data_dir(),
                 $config['file_storage_folder'],
                 generate_random_name($extension, $config['random_name_length'])
             );
         } else {
             if ($files_exist_counter++ < 1) {
                 $target = join_paths(
-                    getcwd(),
+                    data_dir(),
                     $config['file_storage_folder'],
                     $new_name.'.'.$extension
                 );
             } else {
                 $target = join_paths(
-                    getcwd(),
+                    data_dir(),
                     $config['file_storage_folder'],
                     $new_name.'_'.$files_exist_counter.'.'.$extension
                 );
@@ -164,7 +166,7 @@ function get_latest_sharex_version() {
 }
 
 function get_latest_uploader_version() {
-    $release_cache_path = join_paths(getcwd(), 'release_cache.json');
+    $release_cache_path = join_paths(data_dir(), 'release_cache.json');
 
     if (file_exists($release_cache_path)) {
         $release_cache = json_decode(file_get_contents($release_cache_path), true);
@@ -221,7 +223,7 @@ function log_out() {
     session_destroy();
 
     $login_file_path = join_paths(
-        getcwd(),
+        data_dir(),
         'login.json'
     );
     
@@ -258,7 +260,7 @@ function auth_user($ip_only=false){
     }
     if (!$ip_only && isset($config['enable_password_login']) && $config['enable_password_login']) {
         $login_file_path = join_paths(
-            getcwd(),
+            data_dir(),
             'login.json'
         );
         

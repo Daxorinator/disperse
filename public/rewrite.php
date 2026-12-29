@@ -67,7 +67,7 @@ if ($full_url !== $desired_url) {
     show_error_page('Error 403: Access Forbidden!<br>You do not have permission to access this page.');
 }
 
-$file_path = join_paths(getcwd(), $config['file_storage_folder'], $file_name);
+$file_path = join_paths(data_dir(), $config['file_storage_folder'], $file_name);
 
 if (file_exists($file_path)) {
     $finfo = finfo_open(FILEINFO_MIME_TYPE);

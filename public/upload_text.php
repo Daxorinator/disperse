@@ -40,7 +40,7 @@ if (isset($_POST['key'])) {
         }
 
         $dir_path = join_paths(
-            getcwd(),
+            data_dir(),
             $config['file_storage_folder']
         );
 
@@ -83,7 +83,7 @@ if (isset($_POST['key'])) {
     }
 
     $dir_path = join_paths(
-        getcwd(),
+        data_dir(),
         $config['file_storage_folder']
     );
 

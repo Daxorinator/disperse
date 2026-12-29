@@ -4,7 +4,7 @@ $config = include 'merge_config.php';
 include 'functions.php';
 
 $login_file_path = join_paths(
-    getcwd(),
+    data_dir(),
     'login.json'
 );
 

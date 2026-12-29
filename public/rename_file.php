@@ -7,7 +7,7 @@ auth_user();
 
 if (isset($config['enable_rename']) && $config['enable_rename']) {
     if (isset($_GET['oldname']) && isset($_GET['newname'])) {
-        $old_path = join_paths(getcwd(), $config['file_storage_folder'], basename($_GET['oldname']));
+        $old_path = join_paths(data_dir(), $config['file_storage_folder'], basename($_GET['oldname']));
 
         if (file_exists($old_path) && preg_match('/^([^.])/', $_GET['oldname']) === 1) {
             if (isset($_GET['newname'])) {

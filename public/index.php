@@ -61,7 +61,7 @@ if (!empty($_SESSION) && isset($_SESSION['delete_release']) && $_SESSION['delete
         </p>
 
         <?php
-            $dir_path = join_paths(getcwd(), $config['file_storage_folder']);
+            $dir_path = join_paths(data_dir(), $config['file_storage_folder']);
             if (!file_exists($dir_path)) {
                 mkdir($dir_path, 0777, true);
             }
@@ -169,7 +169,7 @@ if (!empty($_SESSION) && isset($_SESSION['delete_release']) && $_SESSION['delete
             <tbody>
             <?php
             foreach ($files as $key => $file) {
-                $file_path = join_paths(getcwd(), $config['file_storage_folder'], $file);
+                $file_path = join_paths(data_dir(), $config['file_storage_folder'], $file);
 
                 if (is_dir($file)) {
                     unset($files[$key]);
