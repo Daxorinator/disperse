@@ -1,0 +1,8 @@
+# Runtime data lives on the host and is mounted in; never commit it.
+/data/
+public/config.php
+public/login.json
+public/release_cache.json
+public/manifest.webmanifest
+public/u/
+.env
