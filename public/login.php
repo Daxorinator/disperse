@@ -46,7 +46,6 @@ if (isset($_COOKIE['rememberme_authtoken']) && isset($login_file['tokens'])) {
     file_put_contents($login_file_path, json_encode($login_file));
 }
 
-create_webmanifest();
 
 ?>
 <!DOCTYPE html>

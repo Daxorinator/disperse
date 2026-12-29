@@ -4,8 +4,6 @@ include 'functions.php';
 session_start();
 auth_user();
 
-create_webmanifest();
-
 ?>
 <!DOCTYPE html>
 <html lang="en">

@@ -45,7 +45,8 @@ if (strpos($_SERVER['REQUEST_URI'], '/icons/')) {
 }
 
 if ('manifest.webmanifest' === $file_name) {
-    header('Location: '.join_paths($config['base_url'], 'manifest.webmanifest'));
+    header('Content-Type: application/manifest+json');
+    echo webmanifest_json();
     die();
 }
 

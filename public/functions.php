@@ -58,7 +58,8 @@ function join_paths() {
     return $protocol_str.$path_joined;
 }
 
-function create_webmanifest() {
+// The web app manifest, built from config on request (no file on disk).
+function webmanifest_json() {
     $config = include 'merge_config.php';
     $base_host = parse_url($config['base_url'], PHP_URL_PATH);
     $manifest = [
@@ -88,11 +89,7 @@ function create_webmanifest() {
         'theme_color' => '#5c5cbc',
         'background_color' => '#5c5cbc'
     ];
-    $manifest_path = join_paths(getcwd(), 'manifest.webmanifest');
-    $encoded_manifest = json_encode($manifest);
-    if (!file_exists($manifest_path) || file_get_contents($manifest_path) !== $encoded_manifest) {
-        file_put_contents($manifest_path, $encoded_manifest);
-    }
+    return json_encode($manifest);
 }
 
 function get_file_target($original_file_name, $new_name) {
