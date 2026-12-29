@@ -52,3 +52,8 @@ Cloudflare tunnel). There are no host ports.
 - The self-updater and its GitHub version check are removed; changes come through this repo.
 - The web app manifest is built on request instead of written to disk.
 - No `.htaccess`: Caddy ignores it, and the Caddyfile blocks the private files instead.
+- Remember-me cookie is Secure/HttpOnly/SameSite; raw uploads are served with a sandbox CSP.
+
+## License
+
+MIT, as upstream. See [LICENSE](LICENSE).
