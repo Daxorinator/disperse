@@ -1,0 +1,10 @@
+.git
+.gitignore
+.dockerignore
+.env
+data/
+README.md
+compose.yaml
+public/config.php
+public/login.json
+public/u/

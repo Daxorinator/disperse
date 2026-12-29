@@ -1,0 +1,34 @@
+# FrankenPHP (Caddy + PHP) for i.override.online, behind Traefik.
+# Traefik terminates TLS and forwards plain HTTP over the `edge` Docker network.
+{
+	auto_https off
+	admin off
+	frankenphp
+
+	servers {
+		# Trust X-Forwarded-For from Traefik, which reaches us from a private Docker address.
+		trusted_proxies static private_ranges
+	}
+
+	log default {
+		output stdout
+		format json
+	}
+}
+
+:8080 {
+	root * /app/public
+	encode zstd br gzip
+
+	# Data lives outside the web root now; this is a second line of defence.
+	@private path /config.php /config.example.php /login.json /.*
+	respond @private 404
+
+	# Existing files and *.php run directly; everything else (uploads, /login,
+	# /register, robots.txt, the manifest) is routed by rewrite.php.
+	php_server {
+		try_files {path} {path}.php rewrite.php
+	}
+
+	log
+}

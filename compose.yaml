@@ -1,0 +1,29 @@
+name: i-override-online
+
+services:
+  i:                                   # service name → i.override.online (Traefik defaultRule)
+    build: .
+    image: local/i-override-online:latest
+    restart: unless-stopped
+    volumes:
+      # Host data: u/ (uploads), login.json, config.php.
+      # Until the cutover this is the live site's own folder, shared with the apt FrankenPHP.
+      - ${DATA_DIR:-/var/www/i.override.online}:/app/data
+      - sessions:/var/lib/php/sessions
+    networks: [edge]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.i.entrypoints: internal,external      # public + tailnet
+      traefik.http.services.i.loadbalancer.server.port: "8080"
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5", labels: "com.docker.compose.project,com.docker.compose.service" }
+
+volumes:
+  sessions: {}
+
+networks:
+  edge:
+    external: true
