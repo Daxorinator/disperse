@@ -39,9 +39,8 @@ docker compose up -d --build
 docker compose logs -f
 ```
 
-Routing comes from the labels in `compose.yaml`: the service is called `i`, so Traefik's
-`defaultRule` serves it at `i.override.online` on both entry points (tailnet and the
-Cloudflare tunnel). There are no host ports.
+Routing comes from the labels in `compose.yaml`: Traefik serves it at `i.override.online`
+on both entry points (tailnet and the Cloudflare tunnel). There are no host ports.
 
 ## Differences from upstream
 

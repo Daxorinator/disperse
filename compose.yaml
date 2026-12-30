@@ -1,9 +1,9 @@
-name: i-override-online
+name: disperse
 
 services:
-  i:                                   # service name → i.override.online (Traefik defaultRule)
+  disperse:
     build: .
-    image: local/i-override-online:latest
+    image: local/disperse:latest
     restart: unless-stopped
     volumes:
       # Host data: u/ (uploads), login.json, config.php.
@@ -14,8 +14,9 @@ services:
     security_opt: ["no-new-privileges:true"]
     labels:
       traefik.enable: "true"
-      traefik.http.routers.i.entrypoints: internal,external      # public + tailnet
-      traefik.http.services.i.loadbalancer.server.port: "8080"
+      traefik.http.routers.disperse.rule: Host(`i.override.online`)
+      traefik.http.routers.disperse.entrypoints: internal,external   # public + tailnet
+      traefik.http.services.disperse.loadbalancer.server.port: "8080"
     logging:
       driver: json-file
       options: { max-size: "10m", max-file: "5", labels: "com.docker.compose.project,com.docker.compose.service" }
