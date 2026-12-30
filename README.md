@@ -17,8 +17,8 @@ When using Docker, all file data is stored using a bind mount, mounted at `/app/
 | Host path (`$DATA_DIR`)  | What                                    |
 |--------------------------|-----------------------------------------|
 | `u/`                     | uploads       |
-| `login.json`             | account data (password hash, sessions, remember-me tokens) |
-| `config.php`             | settings, including the ShareX upload key |
+| `login.json`             | account data (usernames, password hashes, remember-me tokens) |
+| `config.php`             | settings, including the ShareX upload keys |
 | `backups/`               | ZIPs for the "download all" feature, if `enable_zip_dump` is on |
 
 The container runs as `www-data` (uid 33), so the data folder must be writable by uid 33.
