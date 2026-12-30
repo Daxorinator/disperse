@@ -1,4 +1,4 @@
-# i.override.online
+# Disperse
 
 Personal file and image host for ShareX: uploads, a gallery, a text viewer.
 A fork of [JoeGandy/ShareX-Custom-Upload](https://github.com/JoeGandy/ShareX-Custom-Upload) 2.1.1,
