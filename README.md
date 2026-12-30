@@ -1,54 +1,38 @@
 # Disperse
 
-Personal file and image host for ShareX: uploads, a gallery, a text viewer.
-A fork of [JoeGandy/ShareX-Custom-Upload](https://github.com/JoeGandy/ShareX-Custom-Upload) 2.1.1,
-run as a FrankenPHP (Caddy + PHP 8.5) container behind Traefik.
+Personal file server built for ShareX. A fork of [JoeGandy/ShareX-Custom-Upload](https://github.com/JoeGandy/ShareX-Custom-Upload), updated for FrankenPHP (Caddy + PHP 8.5).
 
 ## Layout
-
 ```
-public/          the app (PHP, JS, CSS): baked into the image, read-only at runtime
+public/          The app (PHP, JS, CSS)
 docker/          Caddyfile and php.ini for the image
-Dockerfile
-compose.yaml     joins the shared `edge` network; Traefik routes i.override.online here
+Dockerfile       Simple Dockerfile 
+compose.yaml     Sample Docker Compose configuration
 ```
 
-## Code and data are separate
+## Data Storage
 
-The image holds only code. Everything the app writes lives on the host and is mounted
-at `/app/data` (`APP_DATA_DIR`). All data paths go through `data_dir()` in `public/paths.php`.
+When using Docker, all file data is stored using a bind mount, mounted at `/app/data` (the default `APP_DATA_DIR`) inside the image.
 
-| Host path                | What                                    |
+| Host path (`$DATA_DIR`)  | What                                    |
 |--------------------------|-----------------------------------------|
-| `u/`                     | uploads (served by `rewrite.php`)       |
-| `login.json`             | account: password hash, remember-me tokens |
-| `config.php`             | settings, including the ShareX upload key (start from `public/config.example.php`) |
-| `backups/`               | "download all" zips, if `enable_zip_dump` is on |
-
-PHP sessions live inside the container, so recreating it signs you out.
-
-The data folder is `/srv/i.override.online`; change it in `compose.yaml` to use another.
+| `u/`                     | uploads       |
+| `login.json`             | account data (password hash, sessions, remember-me tokens) |
+| `config.php`             | settings, including the ShareX upload key |
+| `backups/`               | ZIPs for the "download all" feature, if `enable_zip_dump` is on |
 
 The container runs as `www-data` (uid 33), so the data folder must be writable by uid 33.
 
 ## Run
 
 ```sh
-docker network create edge        # once, shared with the edge stack
+docker network create edge        # or use any network with a reverse proxy/ingress
 docker compose up -d --build
 docker compose logs -f
 ```
 
-Routing comes from the labels in `compose.yaml`: Traefik serves it at `i.override.online`
-on both entry points (tailnet and the Cloudflare tunnel). There are no host ports.
-
-## Differences from upstream
-
-- Data is read and written through `data_dir()`, outside the code.
-- The self-updater and its GitHub version check are removed; changes come through this repo.
-- The web app manifest is built on request instead of written to disk.
-- No `.htaccess`: Caddy ignores it, and the Caddyfile blocks the private files instead.
-- Remember-me cookie is Secure/HttpOnly/SameSite; raw uploads are served with a sandbox CSP.
+The example `compose.yaml` assumes Traefik is in use and sets rules and entrypoints accordingly.
+The example sets Traefik up for a publicly accessible instance on `i.override.online` with entrypoints via Tailscale and a Cloudflare Tunnel.
 
 ## License
 
