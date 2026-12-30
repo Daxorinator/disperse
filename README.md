@@ -27,10 +27,7 @@ at `/app/data` (`APP_DATA_DIR`). All data paths go through `data_dir()` in `publ
 
 PHP sessions live in the `sessions` Docker volume, so logins survive rebuilds.
 
-`DATA_DIR` defaults to `/var/www/i.override.online`, the folder the old apt FrankenPHP
-serves. Both can run against it at the same time. After the cutover, move the data
-(`u/`, `login.json`, `config.php`) to a dedicated folder such as `/srv/i.override.online`
-and set `DATA_DIR` in `.env`.
+`DATA_DIR` defaults to `/srv/i.override.online`; set it in `.env` to use another folder.
 
 The container runs as `www-data` (uid 33), so the data folder must be writable by uid 33.
 

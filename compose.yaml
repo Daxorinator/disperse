@@ -7,8 +7,7 @@ services:
     restart: unless-stopped
     volumes:
       # Host data: u/ (uploads), login.json, config.php.
-      # Until the cutover this is the live site's own folder, shared with the apt FrankenPHP.
-      - ${DATA_DIR:-/var/www/i.override.online}:/app/data
+      - ${DATA_DIR:-/srv/i.override.online}:/app/data
       - sessions:/var/lib/php/sessions
     networks: [edge]
     cap_drop: [ALL]
