@@ -1,6 +1,8 @@
 # Disperse
 
-Personal file server built for ShareX. A fork of [JoeGandy/ShareX-Custom-Upload](https://github.com/JoeGandy/ShareX-Custom-Upload), updated for FrankenPHP (Caddy + PHP 8.5).
+Personal file server built for ShareX.
+
+A fork of [JoeGandy/ShareX-Custom-Upload](https://github.com/JoeGandy/ShareX-Custom-Upload), updated for FrankenPHP (Caddy + PHP 8.5).
 
 ## Layout
 ```
