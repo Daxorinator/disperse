@@ -25,7 +25,7 @@ at `/app/data` (`APP_DATA_DIR`). All data paths go through `data_dir()` in `publ
 | `config.php`             | settings, including the ShareX upload key (start from `public/config.example.php`) |
 | `backups/`               | "download all" zips, if `enable_zip_dump` is on |
 
-PHP sessions live in the `sessions` Docker volume, so logins survive rebuilds.
+PHP sessions live inside the container, so recreating it signs you out.
 
 The data folder is `/srv/i.override.online`; change it in `compose.yaml` to use another.
 
