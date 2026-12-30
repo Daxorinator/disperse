@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
     volumes:
       # Host data: u/ (uploads), login.json, config.php.
-      - ${DATA_DIR:-/srv/i.override.online}:/app/data
+      - /srv/i.override.online:/app/data
       - sessions:/var/lib/php/sessions
     networks: [edge]
     cap_drop: [ALL]

@@ -18,7 +18,7 @@ compose.yaml     joins the shared `edge` network; Traefik routes i.override.onli
 The image holds only code. Everything the app writes lives on the host and is mounted
 at `/app/data` (`APP_DATA_DIR`). All data paths go through `data_dir()` in `public/paths.php`.
 
-| Host path (`$DATA_DIR`)  | What                                    |
+| Host path                | What                                    |
 |--------------------------|-----------------------------------------|
 | `u/`                     | uploads (served by `rewrite.php`)       |
 | `login.json`             | account: password hash, remember-me tokens |
@@ -27,7 +27,7 @@ at `/app/data` (`APP_DATA_DIR`). All data paths go through `data_dir()` in `publ
 
 PHP sessions live in the `sessions` Docker volume, so logins survive rebuilds.
 
-`DATA_DIR` defaults to `/srv/i.override.online`; set it in `.env` to use another folder.
+The data folder is `/srv/i.override.online`; change it in `compose.yaml` to use another.
 
 The container runs as `www-data` (uid 33), so the data folder must be writable by uid 33.
 
