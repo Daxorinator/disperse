@@ -13,6 +13,7 @@
 	log default {
 		output stdout
 		format json
+		level ERROR
 	}
 }
 
@@ -29,6 +30,4 @@
 	php_server {
 		try_files {path} {path}.php rewrite.php
 	}
-
-	log
 }
